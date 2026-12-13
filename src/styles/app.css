@@ -1,0 +1,192 @@
+/*
+ * Akaire の土台。値は Paper Products のトークン（tokens.css）だけを使う。
+ * 部品の見た目は bundle.css のクラス（pp-）が持つ。ここに置くのは、
+ * 画面全体の決まりと、このアプリが決める「文字の上の印」だけ。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+/* 画面全体は動かさない。スクロールするのは、中の欄だけにする */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ja);
+  font-size: 16px;
+  line-height: 24px;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 言語は欄の単位で決める。語の単位では混ぜない */
+/*
+ * 欧文の書体は、同じ大きさの指定でも和文の書体より小さく見える
+ * （小文字の高さが、和文の書体の欧文で 0.59em、欧文の書体で 0.50em）。
+ * 小文字の高さを和文の書体に合わせ、原文と訳文の字の大きさを揃える。
+ */
+[lang="en"] {
+  font-family: var(--font-en);
+  font-size-adjust: 0.59;
+}
+
+[lang="ja"] {
+  font-family: var(--font-ja);
+  font-size-adjust: none;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+summary:focus-visible,
+input[type="file"]:focus-visible,
+input[type="range"]:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+/* アイコンは書体ではなく、使う形だけを SVG で持つ */
+svg.pp-icon {
+  fill: currentColor;
+}
+
+.pp-select::after,
+.pp-disclosure > summary::before,
+.pp-check input[type="checkbox"]:checked::after,
+.pp-menu__item[aria-checked="true"]::after {
+  content: "";
+  flex: none;
+  width: var(--pp-icon);
+  height: var(--pp-icon);
+  background: currentColor;
+  -webkit-mask: var(--pp-mask) center / contain no-repeat;
+  mask: var(--pp-mask) center / contain no-repeat;
+}
+
+.pp-select::after {
+  --pp-mask: var(--icon-expand-more);
+}
+
+.pp-disclosure > summary::before {
+  --pp-mask: var(--icon-chevron-right);
+}
+
+.pp-disclosure[open] > summary::before {
+  --pp-mask: var(--icon-expand-more);
+}
+
+.pp-check input[type="checkbox"]:checked::after,
+.pp-menu__item[aria-checked="true"]::after {
+  --pp-mask: var(--icon-check);
+}
+
+.pp-check input[type="checkbox"]:checked::after {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  background: var(--on-accent);
+}
+
+/* 状態の色はアイコンにだけ付け、語は本文の色のままにする */
+.is-error > .pp-icon {
+  color: var(--error);
+}
+
+.is-warn > .pp-icon {
+  color: var(--warn);
+}
+
+.is-success > .pp-icon {
+  color: var(--success);
+}
+
+/* 状態を示す 1 行。アイコンと語を必ず並べる */
+.state-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.state-line > .pp-icon {
+  margin-top: var(--space-half);
+  font-size: var(--icon-sm);
+}
+
+/*
+ * 文字の上の印（このアプリの割り当て）。1 つの表現に 1 つの意味だけを載せる。
+ *   点線の下線: 用語集の用語（緑: 訳文が用語集どおり / 灰: 確かめていない）
+ *   波線の下線: 要確認（黄土: 訳語が見当たらない / 赤: 使わない訳語）
+ *   実線の下線と塗り: 書き換えで足した語
+ *   取り消し線と塗り: 書き換えで消した語
+ * 文字色は変えない（変えてよいのはリンクだけ）。
+ */
+.term {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+.term-ok {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--success);
+}
+
+.term-plain,
+.term-open {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--mute);
+}
+
+.term-missing {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--warn);
+}
+
+.term-ng {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--error);
+}
+
+/* 見えないが読み上げられる語 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

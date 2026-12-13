@@ -1,0 +1,6 @@
+/* scripts/build-icons.mjs が作る。手で直さない */
+:root {
+  --icon-expand-more: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-960%20960%20960%22%3E%3Cpath%20d%3D%22M480-344%20240-584l43-43%20197%20197%20197-197%2043%2043-240%20240Z%22%2F%3E%3C%2Fsvg%3E");
+  --icon-chevron-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-960%20960%20960%22%3E%3Cpath%20d%3D%22M530-481%20332-679l43-43%20241%20241-241%20241-43-43%20198-198Z%22%2F%3E%3C%2Fsvg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-960%20960%20960%22%3E%3Cpath%20d%3D%22M378-246%20154-470l43-43%20181%20181%20384-384%2043%2043-427%20427Z%22%2F%3E%3C%2Fsvg%3E");
+}

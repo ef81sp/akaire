@@ -1,0 +1,14 @@
+Akaire に同梱している第三者の成果物
+
+書体（SIL Open Font License 1.1 — https://openfontlicense.org/）
+- BIZ UDPGothic — Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)
+- Atkinson Hyperlegible — Copyright 2020 Braille Institute of America, Inc.
+- IBM Plex Mono — Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+  配布元: Fontsource (https://fontsource.org/)
+
+アイコン（Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0）
+- Material Symbols — Google LLC (https://github.com/google/material-design-icons)
+  配布元: @material-symbols/svg-400 (https://github.com/marella/material-symbols)
+
+辞書
+- ejdict-hand — パブリックドメイン (https://github.com/kujirahand/EJDict)

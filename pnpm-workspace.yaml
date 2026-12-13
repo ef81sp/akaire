@@ -1,0 +1,12 @@
+# pnpm の設定（pnpm 11 以降は .npmrc の pnpm 設定を読まないため、ここに置く）
+saveExact: true
+preferFrozenLockfile: true
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+engineStrict: true
+strictDepBuilds: true
+allowBuilds:
+  lefthook: true
+blockExoticSubdeps: true
+strictSsl: true
+sideEffectsCache: true

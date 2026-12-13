@@ -1,0 +1,115 @@
+/* Paper Products — generated from tokens.json */
+:root,
+[data-theme="light"] {
+  --bg: #f6f7f9;
+  --raised: #ffffff;
+  --tint: #eceef2;
+  --line: #c9ced6;
+  --mute: #5f6b78;
+  --fg: #1b2129;
+  --acc-100: #d6f4fd;
+  --acc-200: #bdecfa;
+  --acc-300: #9fe2f7;
+  --acc-400: #7ed5f2;
+  --acc-500: #56c4e9;
+  --acc-600: #2fadd5;
+  --acc-700: #0e9bc4;
+  --acc-800: #0b7fa8;
+  --acc-900: #08658a;
+  --accent: var(--acc-200);
+  --on-accent: #1b2129;
+  --link: var(--acc-900);
+  --focus: var(--acc-800);
+  --error: #b42318;
+  --warn: #8a5a00;
+  --success: #1e7a3a;
+  --shadow-float: 0 4px 16px rgba(27, 33, 41, 0.16);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14181d;
+  --raised: #1d232a;
+  --tint: #242b33;
+  --line: #3a434e;
+  --mute: #9aa5b1;
+  --fg: #e6e9ee;
+  --link: var(--acc-400);
+  --focus: var(--acc-500);
+  --error: #ff8a80;
+  --warn: #f5c542;
+  --success: #6fd38f;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.48);
+}
+:root {
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 4px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --border-thin: 1px;
+  --border: 2px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --font-ja:
+    "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
+    sans-serif;
+  --font-en: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-icon: "Material Symbols Outlined";
+}
+.heading {
+  font-family: var(--font-ja);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.text-ja {
+  font-family: var(--font-ja);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.ui {
+  font-family: var(--font-ja);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.ui-bold {
+  font-family: var(--font-ja);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.ui-sm {
+  font-family: var(--font-ja);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.caption {
+  font-family: var(--font-ja);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+.text-en {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}

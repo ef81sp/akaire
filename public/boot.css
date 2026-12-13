@@ -1,0 +1,10 @@
+/* アプリが立ち上がるまでの地の色。テーマと合わせて、ちらつきを抑える */
+html {
+  background: #f6f7f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    background: #14181d;
+  }
+}
