@@ -48,6 +48,30 @@ function onSelectionChange(): void {
   }, SELECTION_DELAY);
 }
 
+const FIELD = "input, textarea, select";
+
+/**
+ * 入力欄の外を押したら、入力欄からフォーカスを外す。
+ * iOS と iPadOS の Safari は、フォーカスを受けない場所を押してもフォーカスを動かさないので、
+ * そのままではキーボードが閉じず、訳文の編集も終わらない。
+ */
+function onOutsideClick(event: MouseEvent): void {
+  const active = document.activeElement;
+  const target = event.target instanceof Element ? event.target : null;
+  if (
+    active instanceof HTMLElement &&
+    active.matches(FIELD) &&
+    target !== null &&
+    // 押した要素が描き直しで消えている（訳文を押して編集に入った直後）なら、外ではない
+    target.isConnected &&
+    target.closest(`${FIELD}, label`) === null &&
+    // 入力欄を囲む枠の余白は、欄の一部として扱う
+    !active.parentElement?.contains(target)
+  ) {
+    active.blur();
+  }
+}
+
 // 語句を引いたら、閉じていた辞書の欄を開く
 watch(
   () => dictionary.query,
@@ -60,6 +84,7 @@ watch(
 
 onMounted(() => {
   document.addEventListener("selectionchange", onSelectionChange);
+  document.addEventListener("click", onOutsideClick);
   workspace.start();
   dictionary.loadDict();
   dictionary.loadGlossary();
@@ -68,6 +93,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.removeEventListener("selectionchange", onSelectionChange);
+  document.removeEventListener("click", onOutsideClick);
   clearTimeout(timer);
 });
 </script>
