@@ -9,7 +9,9 @@ dist
 .vscode/*
 !.vscode/extensions.json
 # 購入した辞書データ（再配布不可）を誤ってコミットしない
-EIJIRO*
+EIJIRO*.TXT
+EIJIRO*.txt
+EIJIRO*.zip
 *.eijiro.txt
 # 用語集は公開しない。手元で pnpm glossary を実行すると作られ、あればアプリに同梱される
 public/dict/glossary.tsv
