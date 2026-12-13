@@ -82,6 +82,25 @@ watch(
   },
 );
 
+// 行かファイルを移ったら、前の行で引いた検索語を消す。
+// 移るのと同時に引いた語（一覧で別の行の単語を押したとき）は残す
+let settledQuery = "";
+watch(
+  () => dictionary.query,
+  (query) => {
+    settledQuery = query;
+  },
+  { flush: "post" },
+);
+watch(
+  () => [workspace.file?.path, workspace.cursor],
+  () => {
+    if (dictionary.query !== "" && dictionary.query === settledQuery) {
+      dictionary.search("");
+    }
+  },
+);
+
 onMounted(() => {
   document.addEventListener("selectionchange", onSelectionChange);
   document.addEventListener("click", onOutsideClick);

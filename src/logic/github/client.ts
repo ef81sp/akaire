@@ -136,6 +136,16 @@ export function createGitHub(options: GitHubOptions = {}) {
         message?: string;
         errors?: unknown[];
       } | null;
+      // fine-grained PAT が、対象のリポジトリか操作を許されていない
+      if (
+        response.status === 403 &&
+        detail?.message?.includes("not accessible by personal access token")
+      ) {
+        throw new GitHubError(
+          403,
+          "トークンの権限不足（組織の承認待ち、Resource owner、Pull requests: Read and write を確認）",
+        );
+      }
       const extra = detail?.errors
         ? ` ${JSON.stringify(detail.errors).slice(0, MAX_DETAIL)}`
         : "";

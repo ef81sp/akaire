@@ -66,6 +66,23 @@ describe("createGitHub", () => {
     expect(error).toMatchObject({ status: 409, message: "does not match" });
   });
 
+  it("トークンの権限が足りない失敗は、確認する点を日本語で伝える", async () => {
+    const { fetch } = fakeFetch([
+      {
+        status: 403,
+        body: { message: "Resource not accessible by personal access token" },
+      },
+    ]);
+    const error = await createGitHub({ token: "t", fetch })
+      .listPulls("o/r")
+      .catch((e: unknown) => e);
+    expect(error).toMatchObject({
+      status: 403,
+      message:
+        "トークンの権限不足（組織の承認待ち、Resource owner、Pull requests: Read and write を確認）",
+    });
+  });
+
   it("回数の上限に達したら、戻るまでの時間を伝える", async () => {
     const reset = String(Math.floor(Date.now() / 1000) + 600);
     const { fetch } = fakeFetch([
