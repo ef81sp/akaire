@@ -184,6 +184,21 @@ function onPull(event: Event): void {
     max(var(--space-2), env(safe-area-inset-right));
 }
 
+/*
+ * iOS と iPadOS の 26 以降は、ホーム画面に入れたアプリの上端（ステータスバーの下の約 40pt）に、
+ * システムがぼかしを重ねる。重なった部分は押せず、env(safe-area-inset-top) も 0 のままなので、
+ * 上の帯の中身をその分だけ下げる。-webkit-touch-callout は iOS の WebKit だけが持つので、見分けに使う
+ */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    .head {
+      padding-top: calc(
+        max(var(--space-1), env(safe-area-inset-top)) + var(--control-lg)
+      );
+    }
+  }
+}
+
 .pull {
   flex: 0 1 360px;
 }
