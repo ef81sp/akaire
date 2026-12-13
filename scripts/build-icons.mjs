@@ -33,6 +33,7 @@ const ICONS = {
   inbox: "inbox",
   open_in_new: "open_in_new",
   help: "help",
+  rate_review: "rate_review",
 };
 
 const paths = Object.fromEntries(

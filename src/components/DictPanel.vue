@@ -145,7 +145,7 @@ const senseBody = (body: string): string =>
           v-if="dictionary.results.length === 0"
           class="hint"
         >
-          該当する項目がない。
+          該当なし
         </p>
         <template
           v-for="(result, i) in dictionary.results"
@@ -236,17 +236,6 @@ const senseBody = (body: string): string =>
       </section>
 
       <LineEntries />
-
-      <p
-        v-if="
-          dictionary.query.trim() === '' &&
-          dictionary.lineTerms.length === 0 &&
-          dictionary.lineEntries.length === 0
-        "
-        class="hint"
-      >
-        原文の単語を押すか語句を選択すると、辞書を検索する。
-      </p>
 
       <p class="status">
         英和 {{ dictionary.status.dict }} ・ 英辞郎

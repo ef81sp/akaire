@@ -7,7 +7,7 @@ import { useWorkspace } from "@/stores/workspace";
 
 import AppIcon from "./AppIcon.vue";
 
-const emit = defineEmits<{ settings: []; submit: [] }>();
+const emit = defineEmits<{ settings: []; review: [] }>();
 
 const workspace = useWorkspace();
 const api = useApi();
@@ -27,19 +27,6 @@ const placeholder = computed(() => {
     return "PR を取得中";
   }
   return workspace.error ? "PR を取得できない" : "オープン中の PR なし";
-});
-
-/** 送れない理由。送れるときは空 */
-const blocked = computed(() => {
-  if (workspace.sending) {
-    return "レビューを送信している";
-  }
-  if (!settings.token) {
-    return "トークンが未設定のため送信できない";
-  }
-  return workspace.pendingCount === 0
-    ? "コメントも変更もないため送信できない"
-    : "";
 });
 
 function onPull(event: Event): void {
@@ -151,13 +138,11 @@ function onPull(event: Event): void {
       <button
         type="button"
         class="pp-button pp-button--primary"
-        :disabled="blocked !== ''"
-        :aria-describedby="blocked ? 'submit-blocked' : undefined"
-        :title="blocked"
-        @click="emit('submit')"
+        :disabled="!workspace.pull"
+        @click="emit('review')"
       >
-        <AppIcon name="send" />
-        レビューを送信
+        <AppIcon name="rate_review" />
+        レビュー内容
         <span
           v-if="workspace.pendingCount > 0"
           class="count"
@@ -165,13 +150,6 @@ function onPull(event: Event): void {
           {{ workspace.pendingCount }} 件
         </span>
       </button>
-      <span
-        v-if="blocked"
-        id="submit-blocked"
-        class="visually-hidden"
-      >
-        {{ blocked }}
-      </span>
     </div>
   </header>
 </template>

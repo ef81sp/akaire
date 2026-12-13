@@ -37,8 +37,8 @@ async function onGlossaryFile(event: Event): Promise<void> {
   const count = await dictionary.importGlossary(await picked.text());
   importResult.value =
     count > 0
-      ? `${count} 語を取り込んだ`
-      : "用語を読み取れなかった。見出し行に「英語」と「対応する日本語」の列がなければならない";
+      ? `${count} 語`
+      : "読み取れない（「英語」「対応する日本語」の列が必要）";
   input.value = "";
 }
 
@@ -58,8 +58,8 @@ async function onEijiroFile(event: Event): Promise<void> {
     const count = await dictionary.importEijiroFile(picked);
     eijiroResult.value =
       count > 0
-        ? `${count.toLocaleString()} 項目を取り込んだ`
-        : "項目を読み取れなかった。選択したファイルが英辞郎のテキストデータか確認する";
+        ? `${count.toLocaleString()} 項目`
+        : "読み取れない（英辞郎のテキストデータではない）";
   } catch (e) {
     eijiroResult.value = `取り込みに失敗: ${e instanceof Error ? e.message : String(e)}`;
   }
@@ -92,7 +92,7 @@ defineExpose({
           id="settings-title"
           class="pp-dialog__title"
         >
-          設定の変更
+          設定
         </h2>
       </div>
       <div class="pp-dialog__body body">
@@ -117,16 +117,9 @@ defineExpose({
             <input
               v-model="form.context"
               type="checkbox"
-              aria-describedby="settings-context-hint"
             />
-            前後の行を表示（1 行ずつ）
+            前後の行を表示
           </label>
-          <span
-            id="settings-context-hint"
-            class="pp-field__hint"
-          >
-            外すと、本文の枠が画面の縦の中央に寄る。
-          </span>
         </div>
         <label class="pp-field">
           <span class="pp-field__label">レビュー対象のリポジトリ</span>
@@ -139,8 +132,8 @@ defineExpose({
             pattern="[\w.\-]+/[\w.\-]+"
             autocapitalize="off"
             spellcheck="false"
+            placeholder="owner/repo"
           />
-          <span class="pp-field__hint">owner/repo の形式で入力する。</span>
         </label>
         <label class="pp-field">
           <span class="pp-field__label">原文のリポジトリ</span>
@@ -153,17 +146,15 @@ defineExpose({
             pattern="[\w.\-]+/[\w.\-]+"
             autocapitalize="off"
             spellcheck="false"
+            placeholder="owner/repo"
           />
-          <span class="pp-field__hint">
-            翻訳元リビジョンの記載がないファイルに使用する。
-          </span>
         </label>
         <div class="pp-field">
           <label
             class="pp-field__label"
             for="settings-token"
           >
-            GitHub のトークン（fine-grained PAT）
+            GitHub のトークン
           </label>
           <input
             id="settings-token"
@@ -173,25 +164,20 @@ defineExpose({
             autocomplete="off"
             aria-describedby="settings-token-hint"
           />
-          <ul
+          <span
             id="settings-token-hint"
-            class="pp-field__hint hints"
+            class="pp-field__hint"
+            lang="en"
           >
-            <li>未入力でも公開リポジトリは閲覧できる（1 時間に 60 回まで）</li>
-            <li>レビューの送信にはトークンを使用</li>
-            <li>
-              対象はこのリポジトリ、権限は Pull requests の Read and write
-              に限定
-            </li>
-            <li>保存先はこの端末のブラウザのみ</li>
-          </ul>
+            fine-grained PAT / Pull requests: Read and write
+          </span>
         </div>
         <div class="pp-field">
           <label
             class="pp-field__label"
             for="settings-glossary"
           >
-            用語集（TSV）の取り込み
+            用語集（TSV）
           </label>
           <input
             id="settings-glossary"
@@ -201,18 +187,13 @@ defineExpose({
             aria-describedby="settings-glossary-hint"
             @change="onGlossaryFile"
           />
-          <ul
+          <span
             id="settings-glossary-hint"
-            class="pp-field__hint hints"
+            class="pp-field__hint"
+            role="status"
           >
-            <li>同梱の用語集より優先して使用</li>
-            <li>保存先はこの端末のみ</li>
-            <li role="status">
-              {{
-                importResult || `現在の用語集: ${dictionary.status.glossary}`
-              }}
-            </li>
-          </ul>
+            {{ importResult || dictionary.status.glossary }}
+          </span>
         </div>
         <button
           v-if="dictionary.glossaryImported"
@@ -220,14 +201,14 @@ defineExpose({
           class="pp-button start"
           @click="onGlossaryClear"
         >
-          同梱の用語集に戻す
+          取り込みを解除
         </button>
         <div class="pp-field">
           <label
             class="pp-field__label"
             for="settings-eijiro"
           >
-            英辞郎（テキストデータ）の取り込み
+            英辞郎（テキスト）
           </label>
           <input
             id="settings-eijiro"
@@ -256,20 +237,17 @@ defineExpose({
               <span :style="{ width: `${dictionary.importing * 100}%` }"></span>
             </span>
           </span>
-          <ul
+          <span
             id="settings-eijiro-hint"
-            class="pp-field__hint hints"
+            class="pp-field__hint"
+            role="status"
           >
-            <li>保存先はこの端末のみ</li>
-            <li role="status">
-              <template v-if="dictionary.importing !== null">
-                取り込みが完了するまでこの画面を閉じない
-              </template>
-              <template v-else>
-                {{ eijiroResult || `現在の英辞郎: ${dictionary.eijiroStatus}` }}
-              </template>
-            </li>
-          </ul>
+            {{
+              dictionary.importing !== null
+                ? "取り込み中は閉じない"
+                : eijiroResult || dictionary.eijiroStatus
+            }}
+          </span>
         </div>
         <p class="pp-field__hint">
           <a
@@ -278,7 +256,7 @@ defineExpose({
             target="_blank"
             rel="noopener noreferrer"
           >
-            同梱物のライセンス（GitHub）
+            ライセンス
           </a>
         </p>
       </div>
@@ -323,12 +301,6 @@ defineExpose({
 
 .file:disabled {
   opacity: 0.4;
-}
-
-.hints {
-  display: grid;
-  gap: var(--space-half);
-  padding-inline-start: var(--space-4);
 }
 
 .start {

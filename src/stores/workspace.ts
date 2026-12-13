@@ -575,6 +575,31 @@ export const useWorkspace = defineStore("workspace", () => {
     prune(open.path);
   }
 
+  /** 下書きの 1 行分（書き換えとコメント）を捨てる。開いていないファイルの下書きも捨てられる */
+  function discardDraft(path: string, line: number): void {
+    const d = drafts.value[draftKey(path)];
+    if (d) {
+      delete d.edits[line];
+      delete d.notes[line];
+      prune(path);
+    }
+  }
+
+  /** ファイルを開き、訳文の行（0 始まり）へ移る。開けなければ何もしない */
+  async function goTo(path: string, line: number): Promise<void> {
+    if (file.value?.path !== path) {
+      await openFile(path);
+    }
+    const open = file.value;
+    if (open?.path !== path) {
+      return;
+    }
+    const index = open.rows.findIndex((row) => row.target === line);
+    if (index !== -1) {
+      cursor.value = index;
+    }
+  }
+
   /** いま開いているファイルの行に、コメントや書き換えを付けられるか */
   function canEdit(line: number): boolean {
     const open = file.value;
@@ -645,6 +670,7 @@ export const useWorkspace = defineStore("workspace", () => {
     sending,
     pendingCount,
     draftCountByPath,
+    comments,
     commentsByLine,
     reviewComments,
     start,
@@ -654,6 +680,8 @@ export const useWorkspace = defineStore("workspace", () => {
     setEdit,
     setNote,
     canEdit,
+    discardDraft,
+    goTo,
     submitReview,
   };
 });

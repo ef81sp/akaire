@@ -7,8 +7,8 @@ import DictPanel from "@/components/DictPanel.vue";
 import FileTabs from "@/components/FileTabs.vue";
 import NoticeBanner from "@/components/NoticeBanner.vue";
 import PagedView from "@/components/PagedView.vue";
+import ReviewDialog from "@/components/ReviewDialog.vue";
 import SettingsDialog from "@/components/SettingsDialog.vue";
-import SubmitDialog from "@/components/SubmitDialog.vue";
 import { useTheme } from "@/composables/useTheme";
 import { useDictionary } from "@/stores/dictionary";
 import { useSettings } from "@/stores/settings";
@@ -20,7 +20,7 @@ const { settings: prefs } = useSettings();
 
 useTheme();
 
-const submit = ref<InstanceType<typeof SubmitDialog>>();
+const review = ref<InstanceType<typeof ReviewDialog>>();
 const settings = ref<InstanceType<typeof SettingsDialog>>();
 
 const SELECTION_DELAY = 300;
@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
   <div class="app">
     <AppHeader
       @settings="settings?.open()"
-      @submit="submit?.open()"
+      @review="review?.open()"
     />
     <NoticeBanner />
     <FileTabs />
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
       </main>
       <DictPanel v-if="prefs.dict" />
     </div>
-    <SubmitDialog ref="submit" />
+    <ReviewDialog ref="review" />
     <SettingsDialog ref="settings" />
   </div>
 </template>

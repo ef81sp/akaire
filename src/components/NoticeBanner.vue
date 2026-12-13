@@ -38,9 +38,7 @@ const workspace = useWorkspace();
       role="status"
     >
       <AppIcon name="warning" />
-      <div class="pp-banner__text">
-        GitHub に接続できないため、端末に保存した内容を表示している。
-      </div>
+      <div class="pp-banner__text">オフライン（保存済みの内容）</div>
     </div>
     <div
       v-if="workspace.notice"

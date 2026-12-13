@@ -204,7 +204,6 @@ function onSourceClick(event: MouseEvent, index: number): void {
       <template v-else>
         <AppIcon name="inbox" />
         <h2>ファイル未選択</h2>
-        <p>PR とファイルを選択すると、原文と訳文を並べて表示する。</p>
       </template>
     </div>
     <template v-else>
@@ -341,7 +340,7 @@ function onSourceClick(event: MouseEvent, index: number): void {
             v-if="!workspace.canEdit(row.target)"
             class="state-line"
           >
-            PR の差分にない行にはコメントできない
+            差分外の行
           </p>
           <input
             v-else-if="

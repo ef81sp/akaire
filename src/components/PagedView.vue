@@ -455,7 +455,6 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
       <template v-else>
         <AppIcon name="inbox" />
         <h2>ファイル未選択</h2>
-        <p>PR とファイルを選択すると、原文と訳文を 1 行ずつ表示する。</p>
       </template>
     </div>
     <div
@@ -464,7 +463,6 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
     >
       <AppIcon name="check_circle" />
       <h2>差分なし</h2>
-      <p>このファイルに原文と異なる行はない。</p>
     </div>
     <template v-else>
       <div class="pager">
@@ -686,7 +684,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
                         v-if="!canEdit"
                         class="state-line"
                       >
-                        PR の差分にない行にはコメントできない
+                        差分外の行
                       </p>
                       <template v-else>
                         <p
